@@ -7,7 +7,7 @@ var worker = new Thread(() =>
     Console.WriteLine("Worker: done!");
 });
 
-worker.IsBackground = true;   // ← toggle this line
+worker.IsBackground = false;   // ← toggle this line
 
 worker.Start();
 

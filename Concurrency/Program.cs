@@ -18,3 +18,5 @@ using System.Diagnostics;
 //await PureRaceCondition.RunTestAsync();
 
 await ThreadFollow.DoWorkAsync();
+
+Console.WriteLine($"Thread Id: {Environment.CurrentManagedThreadId}");
