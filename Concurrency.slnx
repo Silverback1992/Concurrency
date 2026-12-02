@@ -7,4 +7,6 @@
   <Project Path="CreatingTaskFromScratch3/CreatingTaskFromScratch3.csproj" Id="e548ae6f-edf8-4c62-9b0c-6a13ff5b8f64" />
   <Project Path="GetLibraries/GetLibraries.csproj" Id="6b08f15e-62fb-49aa-9148-b7140c27902e" />
   <Project Path="IsBackgroundTest/IsBackgroundTest.csproj" Id="75f38b68-1146-40b5-9ca0-2b3d7ffd20d0" />
+  <Project Path="LocalVariableBetweenThreads/LocalVariableBetweenThreads.csproj" Id="bf0fbf1e-13fe-429c-9b7c-fda7efe4f0e1" />
+  <Project Path="VariablesAcrossThreads/VariablesAcrossThreads.csproj" Id="3e0833ba-553f-4607-9a83-0bd9730592d1" />
 </Solution>
