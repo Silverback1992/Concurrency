@@ -15,4 +15,6 @@ using System.Diagnostics;
 //fastWatch.Stop();
 //Console.WriteLine($"Fast Breakfast Total Time: {fastWatch.Elapsed.TotalSeconds:F2} seconds\n");
 
-await PureRaceCondition.RunTestAsync();
+//await PureRaceCondition.RunTestAsync();
+
+await ThreadFollow.DoWorkAsync();

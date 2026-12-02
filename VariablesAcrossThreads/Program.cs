@@ -15,7 +15,7 @@
         Console.WriteLine("Two 'requests' (Alice and Bob) run at the same time.");
         Console.WriteLine("Each one stores its name in 4 places, awaits, then reads them back.\n");
 
-        var alice = HandleRequest("Alice", startAfterMs: 0, workMs: 300);
+        var alice = HandleRequest("Alice", startAfterMs: 50, workMs: 300);
         var bob = HandleRequest("Bob", startAfterMs: 100, workMs: 100);
 
         await Task.WhenAll(alice, bob);
@@ -27,6 +27,8 @@
 
         // A normal local variable: belongs to THIS method call only
         string local = user;
+
+        //Console.WriteLine($"_static: {_static}"); // set alice startAfterMs to 150ms
 
         _static = user;
         _threadStatic = user;
