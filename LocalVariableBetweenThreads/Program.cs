@@ -1,15 +1,30 @@
 ﻿using System.Runtime.CompilerServices;
 
 int number = 42;
+var user = new User("Alice");
 
-Console.WriteLine($"Before await: thread {Environment.CurrentManagedThreadId,2} | address of 'number': 0x{AddressOf(ref number):X}");
+Print("Before await");
 
 await Task.Delay(100);
 
-Console.WriteLine($"After await:  thread {Environment.CurrentManagedThreadId,2} | address of 'number': 0x{AddressOf(ref number):X}");
+Print("After await ");
 
-Console.WriteLine($"Value is still: {number}");
+Console.WriteLine($"Values are still: {number}, {user.Name}");
 
 
-// Returns the memory address of whatever variable you pass in by ref
-static unsafe nint AddressOf(ref int variable) => (nint)Unsafe.AsPointer(ref variable);
+void Print(string when)
+{
+    Console.WriteLine(
+        $"{when}: thread {Environment.CurrentManagedThreadId,2} | " +
+        $"'number' variable: 0x{AddressOf(ref number):X} | " +
+        $"'user' variable: 0x{AddressOf(ref user):X} | " +
+        $"User object: 0x{AddressOfObject(user):X}");
+}
+
+// Address of the VARIABLE itself (the memory slot), works for any type
+static unsafe nint AddressOf<T>(ref T variable) => (nint)Unsafe.AsPointer(ref variable);
+
+// Address of the OBJECT a reference points to (= the value stored inside the reference)
+static nint AddressOfObject(object obj) => Unsafe.As<object, nint>(ref obj);
+
+record User(string Name);
