@@ -2,7 +2,9 @@
 
 Console.WriteLine($"Thread id: {Environment.CurrentManagedThreadId}");
 
-await Derp().ConfigureAwait(ConfigureAwaitOptions.ForceYielding | ConfigureAwaitOptions.None);
+//await Derp().ConfigureAwait(ConfigureAwaitOptions.ForceYielding | ConfigureAwaitOptions.None);
+
+await Derp();
 
 Console.WriteLine($"Thread id: {Environment.CurrentManagedThreadId}");
 
